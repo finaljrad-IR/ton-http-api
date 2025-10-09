@@ -1,0 +1,96 @@
+version: 2
+updates:
+  # npm dependencies for TON projects
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Tehran"
+    labels:
+      - "dependencies"
+      - "npm"
+      - "ton"
+      - "automated"
+    open-pull-requests-limit: 15
+    versioning-strategy: increase
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    ignore:
+      - dependency-name: "@tonclient/core"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@tonclient/lib-node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "tondev"
+        update-types: ["version-update:semver-major"]
+    groups:
+      ton-packages:
+        patterns:
+          - "@tonclient/*"
+          - "tondev"
+      security-packages:
+        patterns:
+          - "axios"
+          - "dotenv"
+
+  # docker updates
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      day: "first day of the month"
+    labels:
+      - "dependencies"
+      - "docker"
+      - "infrastructure"
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+
+  # github actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "ci"
+      - "github-actions"
+      - "automation"
+      - "automerge"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+
+  # python dependencies (if any)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "dependencies"
+      - "python"
+      - "ton"
+
+# تنظیمات سراسری
+registries:
+  npm-registry:
+    type: npm-registry
+    url: https://registry.npmjs.org
+
+  github-packages:
+    type: npm-registry
+    url: https://npm.pkg.github.com
+    token: ${{secrets.GITHUB_TOKEN}}
+
+# تنظیمات pull request
+pull-request-branch-name:
+  separator: "-"
+
+# تنظیمات rebase
+rebase-strategy: "auto"
+
+# تنظیمات reviewers
+reviewers:
+  - "finaljrad-IR"
